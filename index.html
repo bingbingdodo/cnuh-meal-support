@@ -3,37 +3,347 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>충남대 식단도우미 지원</title>
+  <title>충남대 식당도우미 지원</title>
+  <meta name="description" content="충남대 식당도우미(충남대병원·대덕·세종 캠퍼스 식단, 영양 정보, 식권 바코드) 공식 지원 및 안내 페이지" />
   <style>
-    body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.7;color:#111}
-    h1{margin-bottom:8px}
-    .box{background:#f5f7fa;border-radius:12px;padding:16px}
-    a{color:#0a58ca;text-decoration:none}
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --card-subtle: #f0f5fb;
+      --text: #161c24;
+      --muted: #5a6573;
+      --border: #e2e8f0;
+      --accent: #004a99;
+      --accent-hover: #003a7a;
+      --accent-soft: #e8f1fb;
+      --teal: #2b7c7b;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141b;
+        --card: #171e28;
+        --card-subtle: #1c2635;
+        --text: #eef2f7;
+        --muted: #9aa7b8;
+        --border: #273244;
+        --accent: #63a4ff;
+        --accent-hover: #89bcff;
+        --accent-soft: rgba(99, 164, 255, 0.14);
+        --teal: #62c2c0;
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 18px 64px;
+    }
+    header.hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4.5vw, 32px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0a1422; }
+      .btn-primary:hover { color: #0a1422; }
+    }
+    section.card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0 0 10px; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .notice-box {
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .notice-box:last-child { margin-bottom: 0; }
+    .notice-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .feature {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .feature h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .feature p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .contact-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .contact-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .mail-link {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    details {
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    details:first-of-type {
+      border-top: 0;
+      padding-top: 2px;
+    }
+    details:last-of-type {
+      padding-bottom: 2px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    details[open] summary::after {
+      content: "−";
+      color: var(--accent);
+    }
+    details p {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer .links {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      header.hero, section.card { padding: 18px 16px; }
+    }
   </style>
 </head>
 <body>
-  <h1>충남대 식단도우미 지원</h1>
-  <p>앱 이용 중 문의/오류 제보/식단표 제보는 아래 메일로 보내주세요.</p>
+  <main>
+    <header class="hero">
+      <span class="badge">v2.2.0 공식 지원</span>
+      <h1>충남대 식당도우미</h1>
+      <p class="subtitle">충남대병원·대덕·세종 캠퍼스 오늘의 식단, 칼로리·탄단지 정보, 식권 바코드와 홈 화면 위젯을 한곳에서 확인하는 앱입니다.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:bdu0117@o.cnu.ac.kr">문의·제보 메일 보내기</a>
+        <a class="btn" href="https://apps.apple.com/kr/app/id6759997488" target="_blank" rel="noopener noreferrer">App Store (iOS)</a>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=kr.cnumeal.app" target="_blank" rel="noopener noreferrer">Google Play (Android)</a>
+        <a class="btn" href="./privacy.html">개인정보처리방침</a>
+      </div>
+    </header>
 
-  <div class="box">
-    <p><strong>문의 메일</strong><br>
-    <a href="mailto:bdu0117@o.cnu.ac.kr">bdu0117@o.cnu.ac.kr</a></p>
-    <p><strong>안내</strong><br>
-    식단표 제보는 언제나 환영입니다.<br>
-    제보 시 캠퍼스/날짜/수정 내용을 함께 보내주시면 빠르게 반영할 수 있습니다.</p>
-  </div>
+    <section class="card" aria-labelledby="notice-heading">
+      <h2 id="notice-heading">공지사항</h2>
+      <div class="notice-box">
+        <div class="notice-title">무료 배포 안내</div>
+        <p>더 많은 충남대학교 학우와 구성원분들이 부담 없이 이용하실 수 있도록 <strong>구윤서 교수님</strong>의 지원을 받아 무료로 앱을 제공하고 있습니다. 늘 응원해 주셔서 감사합니다.</p>
+      </div>
+      <div class="notice-box">
+        <div class="notice-title">v2.2.0 주요 업데이트</div>
+        <p>iPad·iPhone Duo·Galaxy Z Fold 및 태블릿 대화면 2열 레이아웃을 지원하고, 공식 열량 우선 표시와 칼로리·탄단지 추정 정확도를 개선했습니다. 오프라인 캐시, 다크 모드 위젯, 백그라운드 동기화 안정성도 함께 강화했습니다.</p>
+      </div>
+    </section>
 
-  <h2>공지사항</h2>
-  <p>더 많은 학우 분들이 사용해주셨으면 하는 마음에 구윤서 교수님께 지원 부탁드렸습니다.</p>
-  <p>때문에, 기존에 사용해주시던 분들께는 환불 진행한 후 무료로 앱을 지속하여 배포할 예정입니다.</p>
-  <p>위 메일로, 앱 구매 영수증과 계좌번호 보내주시면 환불해드리겠습니다.</p>
-  <p>기한은 5월 31일까지 입니다!</p>
-  
-  <h2>자주 묻는 질문</h2>
-  <p><strong>Q. 식단이 바로 안 바뀌어요.</strong><br>
-  A. 앱에서 당겨서 새로고침하면 최신 데이터가 반영됩니다.</p>
+    <section class="card" aria-labelledby="features-heading">
+      <h2 id="features-heading">지원 식당 및 주요 기능</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>캠퍼스·병원 식단</h3>
+          <p>충남대병원 식당, 대덕캠퍼스 학생식당·기숙사, 세종캠퍼스 학생식당·기숙사 식단을 제공합니다.</p>
+        </div>
+        <div class="feature">
+          <h3>영양 정보 표시</h3>
+          <p>공식 표기 열량을 우선 표시하며, 탄단지와 비공식 열량은 참고용 추정치로 제공합니다.</p>
+        </div>
+        <div class="feature">
+          <h3>식권 바코드 &amp; Wallet</h3>
+          <p>본관·류마티스 식권 바코드를 기기에 저장해 빠르게 확대하거나(iOS는 Apple Wallet 추가 지원) 사용할 수 있습니다.</p>
+        </div>
+        <div class="feature">
+          <h3>위젯·알림·대화면</h3>
+          <p>홈 화면 위젯과 식사 알림, 다크 모드, iPad·폴드·태블릿 적응형 화면을 지원합니다.</p>
+        </div>
+      </div>
+    </section>
 
-  <p><strong>Q. 바코드가 인식이 안 돼요.</strong><br>
-  A. 화면 밝기를 높이고, 바코드를 크게 확대해서 사용해 주세요.</p>
+    <section class="card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">문의 및 식단 제보</h2>
+      <p>앱 이용 중 문의, 오류 제보, 변경된 식단표 제보는 아래 메일로 보내주세요.</p>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">문의 메일</div>
+          <a class="mail-link" href="mailto:bdu0117@o.cnu.ac.kr">bdu0117@o.cnu.ac.kr</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">빠른 확인을 위한 제보 안내</div>
+          <p style="font-size:14px;color:var(--muted);margin:0;">캠퍼스·식당, 날짜, 수정 내용(오류 제보 시 기기 및 iOS/Android 버전)을 함께 보내주시면 빠르게 확인해 반영합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+
+      <details open>
+        <summary>Q. 식단이 바로 안 바뀌거나 일부 식당이 비어 있어요.</summary>
+        <p>화면 위에서 아래로 당겨 새로고침하면 최신 식단이 반영됩니다. 공식 식단표가 아직 게시되지 않았거나 휴무·운영 중단 기간(예: 세종 학생식당 운영 중단)인 경우에는 해당 식당 식단이 표시되지 않으며, 공식 게시가 재개되면 자동으로 반영됩니다.</p>
+      </details>
+
+      <details>
+        <summary>Q. 식권 바코드가 스캐너에서 잘 인식되지 않아요.</summary>
+        <p>바코드 탭에서 저장된 바코드를 탭하면 확대 화면이 열리며 화면 밝기가 자동으로 높아집니다. 본관과 류마티스 식권 슬롯이 올바르게 등록되어 있는지도 함께 확인해 주세요.</p>
+      </details>
+
+      <details>
+        <summary>Q. iOS에서 Apple Wallet에 추가하면 바코드가 서버에 저장되나요?</summary>
+        <p>아니요. 사용자가 직접 'Apple Wallet에 추가'를 누른 경우에만 패스(.pkpass) 파일을 생성하기 위해 HTTPS로 일시 전송되며, 서버에는 바코드나 패스를 저장하지 않고 생성 직후 임시 파일을 즉시 삭제합니다. 일반 바코드 저장과 카메라 스캔은 기기 내에서만 처리됩니다.</p>
+      </details>
+
+      <details>
+        <summary>Q. 표시되는 칼로리와 탄단지는 공식 수치인가요?</summary>
+        <p>식당 공식 식단표에 열량이 표기된 경우 공식 열량을 우선 표시합니다. 탄단지(탄수화물·단백질·지방)와 열량 미표기 메뉴의 칼로리는 메뉴 구성을 바탕으로 계산한 참고용 추정치이며, 의료 또는 영양 처방 목적의 조언이 아닙니다.</p>
+      </details>
+
+      <details>
+        <summary>Q. 홈 화면 위젯이나 식사 알림이 제때 갱신되지 않아요.</summary>
+        <p>앱을 한 번 열어 최신 식단을 불러온 뒤 위젯을 확인해 주세요. 알림이 오지 않는다면 기기 설정에서 앱의 알림 권한이 허용되어 있는지, Android 기기라면 배터리 절전/백그라운드 제한이 걸려 있지 않은지 확인해 주세요.</p>
+      </details>
+    </section>
+
+    <footer>
+      <div>© 2026 충남대 식당도우미 · 개발사 빙빙</div>
+      <div class="links">
+        <a href="./privacy.html">개인정보처리방침 (한국어)</a>
+        <a href="https://api.cnumeal.kr/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy (English)</a>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
