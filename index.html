@@ -190,43 +190,6 @@
       font-size: 16px;
       font-weight: 700;
     }
-    details {
-      border-top: 1px solid var(--border);
-      padding: 12px 0;
-    }
-    details:first-of-type {
-      border-top: 0;
-      padding-top: 2px;
-    }
-    details:last-of-type {
-      padding-bottom: 2px;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+";
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    details[open] summary::after {
-      content: "−";
-      color: var(--accent);
-    }
-    details p {
-      margin-top: 8px;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
     footer {
       margin-top: 28px;
       text-align: center;
@@ -306,35 +269,6 @@
           <p style="font-size:14px;color:var(--muted);margin:0;">캠퍼스·식당, 날짜, 수정 내용(오류 제보 시 기기 및 iOS/Android 버전)을 함께 보내주시면 빠르게 확인해 반영합니다.</p>
         </div>
       </div>
-    </section>
-
-    <section class="card" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">자주 묻는 질문</h2>
-
-      <details open>
-        <summary>Q. 식단이 바로 안 바뀌거나 일부 식당이 비어 있어요.</summary>
-        <p>화면 위에서 아래로 당겨 새로고침하면 최신 식단이 반영됩니다. 공식 식단표가 아직 게시되지 않았거나 휴무·운영 중단 기간(예: 세종 학생식당 운영 중단)인 경우에는 해당 식당 식단이 표시되지 않으며, 공식 게시가 재개되면 자동으로 반영됩니다.</p>
-      </details>
-
-      <details>
-        <summary>Q. 식권 바코드가 스캐너에서 잘 인식되지 않아요.</summary>
-        <p>바코드 탭에서 저장된 바코드를 탭하면 확대 화면이 열리며 화면 밝기가 자동으로 높아집니다. 본관과 류마티스 식권 슬롯이 올바르게 등록되어 있는지도 함께 확인해 주세요.</p>
-      </details>
-
-      <details>
-        <summary>Q. iOS에서 Apple Wallet에 추가하면 바코드가 서버에 저장되나요?</summary>
-        <p>아니요. 사용자가 직접 'Apple Wallet에 추가'를 누른 경우에만 패스(.pkpass) 파일을 생성하기 위해 HTTPS로 일시 전송되며, 서버에는 바코드나 패스를 저장하지 않고 생성 직후 임시 파일을 즉시 삭제합니다. 일반 바코드 저장과 카메라 스캔은 기기 내에서만 처리됩니다.</p>
-      </details>
-
-      <details>
-        <summary>Q. 표시되는 칼로리와 탄단지는 공식 수치인가요?</summary>
-        <p>식당 공식 식단표에 열량이 표기된 경우 공식 열량을 우선 표시합니다. 탄단지(탄수화물·단백질·지방)와 열량 미표기 메뉴의 칼로리는 메뉴 구성을 바탕으로 계산한 참고용 추정치이며, 의료 또는 영양 처방 목적의 조언이 아닙니다.</p>
-      </details>
-
-      <details>
-        <summary>Q. 홈 화면 위젯이나 식사 알림이 제때 갱신되지 않아요.</summary>
-        <p>앱을 한 번 열어 최신 식단을 불러온 뒤 위젯을 확인해 주세요. 알림이 오지 않는다면 기기 설정에서 앱의 알림 권한이 허용되어 있는지, Android 기기라면 배터리 절전/백그라운드 제한이 걸려 있지 않은지 확인해 주세요.</p>
-      </details>
     </section>
 
     <footer>
